@@ -34,7 +34,7 @@ test('supplier profile retains unverified identity and alias evidence', async ({
   await expect(page.getByText('Source-declared; not externally verified')).toBeVisible()
 })
 
-test('expiry window uses real contracts and explains its limits', async ({ page }) => {
+test('expiry window uses stored contracts and explains its limits', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('button', { name: 'Expiry research', exact: true }).click()
   await page.getByRole('form', { name: 'Expiry filters' }).getByLabel('End date from (UTC)').fill('2020-01-01')

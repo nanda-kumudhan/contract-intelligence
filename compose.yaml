@@ -1,0 +1,46 @@
+name: contract-intelligence
+services:
+  db:
+    oom_score_adj: ${CI_CONTAINER_OOM_SCORE_ADJ:-0}
+    image: docker.io/pgvector/pgvector@sha256:a5b06db72c44033b10fde7f303aad2a543e87a314dd6c2a680848067defd3760
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?Create .env.db first}
+      POSTGRES_DB: ${POSTGRES_DB:?Create .env.db first}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Create .env.db first}
+    ports:
+      - '127.0.0.1:55432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB"']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  app:
+    oom_score_adj: ${CI_CONTAINER_OOM_SCORE_ADJ:-0}
+    build:
+      context: .
+      dockerfile: Containerfile
+    image: localhost/contract-intelligence:local
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      HF_HOME: /app/.cache/huggingface
+    ports:
+      - '127.0.0.1:8080:8000'
+    volumes:
+      - ./data:/app/data:Z
+      - ./.cache/huggingface:/app/.cache/huggingface:Z
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: ['CMD', 'python', '-c', "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+volumes:
+  pgdata:
+    external: true
+    name: contract-intelligence-pgdata
