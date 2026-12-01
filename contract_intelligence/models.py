@@ -4,10 +4,10 @@ from datetime import datetime
 from decimal import Decimal
 from typing import Any
 
-from sqlalchemy import (BigInteger, Boolean, CheckConstraint, DateTime, ForeignKey,
+from sqlalchemy import (BigInteger, Boolean, CheckConstraint, Computed, DateTime, ForeignKey,
                         ForeignKeyConstraint, Identity, Index, Integer, Numeric,
                         String, Text, UniqueConstraint, text)
-from sqlalchemy.dialects.postgresql import ARRAY, JSONB
+from sqlalchemy.dialects.postgresql import ARRAY, JSONB, TSVECTOR
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -173,4 +173,36 @@ class SupplierAlias(Base):
     __table_args__ = (
         ForeignKeyConstraint(['release_pk', 'party_id'], ['party.release_pk', 'party.local_id']),
         Index('ix_alias_entity', 'entity_id'),
+    )
+
+
+class SearchDocument(Base):
+    __tablename__ = 'search_document'
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    ocid: Mapped[str] = mapped_column(ForeignKey('procurement_process.ocid'))
+    local_id: Mapped[str] = mapped_column(Text)
+    kind: Mapped[str] = mapped_column(Text)
+    valid_from: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    valid_to: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    title: Mapped[str] = mapped_column(Text)
+    body: Mapped[str] = mapped_column(Text)
+    buyer_name: Mapped[str | None] = mapped_column(Text)
+    supplier_names: Mapped[list[str]] = mapped_column(ARRAY(Text))
+    categories: Mapped[list[str]] = mapped_column(ARRAY(Text))
+    amount: Mapped[Decimal | None] = mapped_column(Numeric())
+    currency: Mapped[str | None] = mapped_column(String(3))
+    start_date: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    end_date: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    payload: Mapped[dict] = mapped_column(JSONB)
+    evidence: Mapped[dict] = mapped_column(JSONB)
+    release_ids: Mapped[list[str]] = mapped_column(ARRAY(Text))
+    content_sha256: Mapped[str] = mapped_column(String(64))
+    search_vector: Mapped[Any] = mapped_column(TSVECTOR, Computed("to_tsvector('english', body)", persisted=True))
+    __table_args__ = (
+        UniqueConstraint('ocid', 'kind', 'local_id', 'valid_from', name='document_version_unique'),
+        Index('ix_document_fts', 'search_vector', postgresql_using='gin'),
+        Index('ix_document_time', 'valid_from', 'valid_to'),
+        Index('ix_document_expiry', 'end_date'),
+        Index('ix_document_value', 'currency', 'amount'),
+        CheckConstraint("kind IN ('contract', 'award', 'tender')", name='document_kind_valid'),
     )
