@@ -44,3 +44,26 @@ class ApiTests(PostgreSQLCase):
         self.assertEqual(self.client.get('/api/suppliers/999').status_code, 404)
         result = self.client.get('/api/health', headers={'Origin': 'https://untrusted.example'})
         self.assertNotIn('access-control-allow-origin', result.headers)
+
+    def test_openapi_describes_validated_response_contracts(self):
+        schema = self.client.get('/openapi.json').json()
+        for path, method in [('/api/documents/{document_id}', 'get'), ('/api/processes/{ocid}/history', 'get'),
+                             ('/api/suppliers/{entity_id}', 'get'), ('/api/ask', 'post'), ('/api/aggregate', 'get')]:
+            response = schema['paths'][path][method]['responses']['200']['content']['application/json']['schema']
+            self.assertIn('$ref', response, path)
+        history = schema['components']['schemas']['HistoryResponse']
+        self.assertIn('coverage_complete', history['required'])
+
+    def test_monetary_json_preserves_precision_in_fields_and_payload(self):
+        from decimal import Decimal
+        from sqlalchemy import update
+        from contract_intelligence.models import SearchDocument
+        amount = Decimal('12345678901234567890123456789.01234567890123456789')
+        with self.engine.begin() as c:
+            c.execute(update(SearchDocument).where(SearchDocument.local_id == '"1"').values(
+                amount=amount, payload={'record': {'value': {'amount': amount}}}))
+        records = self.client.get('/api/search').json()['results']
+        record = next(item for item in records if item['local_id'] == '"1"')
+        self.assertEqual(record['amount'], str(amount))
+        detail = self.client.get('/api/documents/' + record['id']).json()
+        self.assertEqual(detail['payload']['record']['value']['amount'], str(amount))
