@@ -48,3 +48,9 @@ ul { list-style: disc; padding-left: 1.5rem; } li { margin-bottom: .5rem; }
 footer { border-top: 1px solid #d9e1e5; padding: 1.5rem; color: #4b606a; font-size: .875rem; text-align: center; }
 .skip-link { position: absolute; top: -100px; left: 1rem; background: white; padding: 1rem; z-index: 10; }.skip-link:focus { top: 1rem; }
 @media (max-width: 650px) { .site-header { flex-direction: column; align-items: start; } .search-line { flex-wrap: wrap; } .grow { flex-basis: 100%; } main { padding-top: 1.5rem; } .pagination { justify-content: start; } }
+
+nav { display: flex; gap: .4rem; flex-wrap: wrap; max-width: 1250px; padding: .7rem 1.5rem 0; margin: auto; }
+nav button { border: 0; border-radius: 0; border-bottom: 3px solid transparent; font-size: .95rem; }
+nav button[aria-current="page"] { border-bottom-color: #174f61; font-weight: 650; background: #f2f6f7; }
+.evidence-item { padding: 1rem 0; border-bottom: 1px solid #cdd8de; max-width: 90ch; scroll-margin-top: 1rem; }
+pre { white-space: pre-wrap; font-size: .875rem; }

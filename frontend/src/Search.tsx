@@ -3,8 +3,8 @@ import type { FormEvent } from 'react'
 import { api, type SearchResult } from './api'
 import { Results } from './components'
 
-export default function Search({ open }: { open: (id: string) => void }) {
-  const [params, setParams] = useState(new URLSearchParams())
+export default function Search({ open, supplier }: { open: (id: string) => void; supplier?: string }) {
+  const [params, setParams] = useState(new URLSearchParams(supplier ? { supplier } : {}))
   const [result, setResult] = useState<SearchResult | null>(null)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
@@ -35,7 +35,7 @@ export default function Search({ open }: { open: (id: string) => void }) {
         <label>Method<select name="mode"><option value="keyword">Keyword</option><option value="semantic">Semantic</option><option value="hybrid">Hybrid</option></select></label>
         <button className="primary" type="submit">Search</button></div>
       <details><summary>Filter records</summary><div className="filter-grid">
-        <label>Buyer<input name="buyer" /></label><label>Supplier<input name="supplier" /></label>
+        <label>Buyer<input name="buyer" /></label><label>Supplier<input name="supplier" defaultValue={supplier} /></label>
         <label>Category / CPV<input name="category" /></label>
         <label>Value type<select name="kind"><option value="">All types</option><option value="contract">Contract</option><option value="award">Award</option><option value="tender">Estimated tender</option></select></label>
         <label>Currency<select name="currency"><option value="">Any currency</option><option>GBP</option><option>EUR</option><option>USD</option></select></label>
