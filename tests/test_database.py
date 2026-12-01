@@ -39,11 +39,11 @@ class DatabaseTests(PostgreSQLCase):
         from contract_intelligence.database import migrate
         migrate(self.engine)
         tables = inspect(self.engine).get_table_names(schema=self.schema)
-        self.assertEqual(len(tables), 13)  # Twelve model tables and Alembic's version.
+        self.assertEqual(len(tables), 15)  # Fourteen model tables and Alembic's version.
         with self.engine.connect() as c:
             self.assertEqual(c.exec_driver_sql('SELECT current_schema()').scalar_one(), self.schema)
             self.assertGreaterEqual(int(c.exec_driver_sql('SHOW server_version_num').scalar_one()), 180000)
-            self.assertEqual(c.exec_driver_sql('SELECT version_num FROM alembic_version').scalar_one(), '0001')
+            self.assertEqual(c.exec_driver_sql('SELECT version_num FROM alembic_version').scalar_one(), '0002')
 
     def test_release_uniqueness_and_scoping(self):
         from sqlalchemy import insert

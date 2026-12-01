@@ -24,6 +24,7 @@ def parser() -> argparse.ArgumentParser:
     profile = commands.add_parser("profile", help="Profile a local collection directory or package, offline")
     profile.add_argument("path", type=Path)
     profile.add_argument("--json-report", type=Path, help="New JSON output file; existing files are never overwritten")
+    commands.add_parser("resolve-suppliers", help="Associate source-declared supplier identifiers conservatively")
     reconstruction = commands.add_parser("reconstruct", help="Reconstruct collected process history from PostgreSQL")
     reconstruction.add_argument("ocid")
     reconstruction.add_argument("--as-of", help="Publication cutoff including timezone")
@@ -45,6 +46,15 @@ def parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     arguments = parser()
     args = arguments.parse_args(argv)
+    if args.command == "resolve-suppliers":
+        from .database import make_engine
+        from .matching import resolve_suppliers
+        engine = make_engine()
+        try:
+            print(json.dumps(resolve_suppliers(engine), indent=2))
+        finally:
+            engine.dispose()
+        return 0
     if args.command == "reconstruct":
         from .database import make_engine, exact_json
         from .history import process_history

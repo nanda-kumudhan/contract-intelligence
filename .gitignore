@@ -14,3 +14,8 @@ credentials*.json
 build/
 dist/
 *.egg-info/
+
+.cache/
+node_modules/
+playwright-report/
+test-results/

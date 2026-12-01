@@ -153,3 +153,24 @@ class ReleaseConflict(Base):
     location: Mapped[str] = mapped_column(Text, primary_key=True)
     incoming_sha256: Mapped[str] = mapped_column(String(64), primary_key=True)
     incoming_payload: Mapped[dict] = mapped_column(JSONB)
+
+
+class SupplierEntity(Base):
+    __tablename__ = 'supplier_entity'
+    id: Mapped[int] = mapped_column(BigInteger, Identity(), primary_key=True)
+    company_number: Mapped[str] = mapped_column(String(8), unique=True)
+    verified: Mapped[bool] = mapped_column(Boolean, server_default=text('false'))
+
+
+class SupplierAlias(Base):
+    __tablename__ = 'supplier_alias'
+    release_pk: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    party_id: Mapped[str] = mapped_column(Text, primary_key=True)
+    entity_id: Mapped[int | None] = mapped_column(ForeignKey('supplier_entity.id'))
+    original_name: Mapped[str | None] = mapped_column(Text)
+    method: Mapped[str] = mapped_column(Text)
+    evidence: Mapped[dict] = mapped_column(JSONB)
+    __table_args__ = (
+        ForeignKeyConstraint(['release_pk', 'party_id'], ['party.release_pk', 'party.local_id']),
+        Index('ix_alias_entity', 'entity_id'),
+    )
