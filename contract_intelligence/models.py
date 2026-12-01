@@ -8,6 +8,7 @@ from sqlalchemy import (BigInteger, Boolean, CheckConstraint, Computed, DateTime
                         ForeignKeyConstraint, Identity, Index, Integer, Numeric,
                         String, Text, UniqueConstraint, text)
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB, TSVECTOR
+from pgvector.sqlalchemy import Vector
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -206,3 +207,12 @@ class SearchDocument(Base):
         Index('ix_document_value', 'currency', 'amount'),
         CheckConstraint("kind IN ('contract', 'award', 'tender')", name='document_kind_valid'),
     )
+
+
+class DocumentEmbedding(Base):
+    __tablename__ = 'document_embedding'
+    document_id: Mapped[str] = mapped_column(ForeignKey('search_document.id', ondelete='CASCADE'), primary_key=True)
+    model_name: Mapped[str] = mapped_column(Text)
+    model_revision: Mapped[str] = mapped_column(Text)
+    content_sha256: Mapped[str] = mapped_column(String(64))
+    embedding: Mapped[Any] = mapped_column(Vector(384))

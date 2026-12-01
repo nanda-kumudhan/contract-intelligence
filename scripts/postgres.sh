@@ -9,7 +9,7 @@ fi
 set -a
 source .env.db
 set +a
-image='docker.io/library/postgres@sha256:32f5fdbf4d27ebe0d4552313126a593400f40b21bff207e43617b2305838bce3'
+image='docker.io/pgvector/pgvector@sha256:a5b06db72c44033b10fde7f303aad2a543e87a314dd6c2a680848067defd3760'
 name='contract-intelligence-postgres'
 case "${1:-status}" in
   start)

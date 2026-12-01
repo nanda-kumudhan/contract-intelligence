@@ -19,3 +19,7 @@ dist/
 node_modules/
 playwright-report/
 test-results/
+
+/data/backups/
+/data/evaluations/
+.tools/

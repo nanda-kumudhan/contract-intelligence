@@ -19,24 +19,29 @@ class DocumentTests(TestCase):
         self.assertEqual(documents([]), [])
 
 
+def seed_search(case):
+    from sqlalchemy import insert
+    from contract_intelligence.models import Process, Release
+    from contract_intelligence.history import timestamp
+    first, second = versions()
+    first['tender'] = {'title': 'Cloud migration', 'description': '<b>Secure hosting services</b>'}
+    first['buyer'] = {'id': 'buyer', 'name': 'Example council'}
+    first['contracts'][0]['value']['amount'] = Decimal('100.25')
+    second['contracts'][0]['value']['amount'] = Decimal('200.50')
+    with case.engine.begin() as c:
+        c.execute(insert(Process).values(ocid=first['ocid']))
+        for r in (second, first):
+            c.execute(insert(Release).values(ocid=r['ocid'], release_id=r['id'],
+                published_at=timestamp(r['date']), tags=r['tag'], payload=r, payload_sha256='a'*64))
+    case.assertEqual(build_index(case.engine)['document_versions'], 4)
+
+
+
 @skipUnless(DATABASE_TESTS, 'Set CI_RUN_DB_TESTS=1')
 class SearchTests(PostgreSQLCase):
     def setUp(self):
         super().setUp()
-        from sqlalchemy import insert
-        from contract_intelligence.models import Process, Release
-        from contract_intelligence.history import timestamp
-        first, second = versions()
-        first['tender'] = {'title': 'Cloud migration', 'description': '<b>Secure hosting services</b>'}
-        first['buyer'] = {'id': 'buyer', 'name': 'Example council'}
-        first['contracts'][0]['value']['amount'] = Decimal('100.25')
-        second['contracts'][0]['value']['amount'] = Decimal('200.50')
-        with self.engine.begin() as c:
-            c.execute(insert(Process).values(ocid=first['ocid']))
-            for r in (second, first):
-                c.execute(insert(Release).values(ocid=r['ocid'], release_id=r['id'],
-                    published_at=timestamp(r['date']), tags=r['tag'], payload=r, payload_sha256='a'*64))
-        self.assertEqual(build_index(self.engine)['document_versions'], 4)
+        seed_search(self)
 
     def test_fts_and_current_and_as_of(self):
         current = search(self.engine, 'hosting')

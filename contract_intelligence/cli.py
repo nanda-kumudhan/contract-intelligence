@@ -24,6 +24,8 @@ def parser() -> argparse.ArgumentParser:
     profile = commands.add_parser("profile", help="Profile a local collection directory or package, offline")
     profile.add_argument("path", type=Path)
     profile.add_argument("--json-report", type=Path, help="New JSON output file; existing files are never overwritten")
+    embedding = commands.add_parser("embed", help="Generate bounded CPU embeddings (downloads pinned model if needed)")
+    embedding.add_argument("--max-documents", type=int, default=1000)
     commands.add_parser("index", help="Build reconstructed PostgreSQL search documents")
     commands.add_parser("resolve-suppliers", help="Associate source-declared supplier identifiers conservatively")
     reconstruction = commands.add_parser("reconstruct", help="Reconstruct collected process history from PostgreSQL")
@@ -47,6 +49,15 @@ def parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     arguments = parser()
     args = arguments.parse_args(argv)
+    if args.command == "embed":
+        from .database import make_engine
+        from .retrieval import embed_documents
+        engine = make_engine()
+        try:
+            print(json.dumps(embed_documents(engine, max_documents=args.max_documents), indent=2))
+        finally:
+            engine.dispose()
+        return 0
     if args.command == "index":
         from .database import make_engine
         from .search import build_index
