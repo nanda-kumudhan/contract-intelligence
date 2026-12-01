@@ -9,7 +9,8 @@ Verified on native Fedora 45, Python 3.15.2, rootless Podman, PostgreSQL 18.7.
 - Milestone 7: CPU embeddings and hybrid retrieval implemented. All 962 genuine document versions embedded with the pinned Apache-2.0 MiniLM model (384 dimensions); repeated embedding inserted zero. PostgreSQL 18.7 / pgvector 0.8.7 running against preserved volume. Keyword, semantic and hybrid searches executed on genuine data. Deterministic PostgreSQL vector tests use synthetic vectors; model relevance evaluation remains separate.
 - Milestone 8: bounded evidence, structured model output/citation validation, abstention and retrieval-only fallback implemented. 139 tests passed. Genuine `cloud` question returned eight evidence items without a model. Local generation remains unverified: no LLM configured.
 - Milestone 9: FastAPI routes, Pydantic validation, exact decimal strings, source links and deterministic aggregation implemented. 143 tests passed with real PostgreSQL. Running loopback API verified using real HTTP requests against genuine data.
-- Next: practical React frontend, then evaluation and local release.
+- Milestone 10 in progress: React/Vite/Tailwind search and evidence/history views implemented. TypeScript, ESLint and production build passed; two Chromium end-to-end tests passed against the real local API and genuine dataset. Node 24.23.0 is isolated under ignored `.tools/`; browser binaries under ignored `.cache/`.
+- Next: supplier, expiry and question views, then evaluation and local release.
 - Environment: no Node.js/npm installed. Check isolated runtime compatibility before frontend work. No LLM credentials assumed; retrieval-only mode must work.
 
 Reproduce checks:

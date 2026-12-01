@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+:root { font-family: system-ui, sans-serif; color: #182936; background: #fff; font-size: 16px; line-height: 1.55; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.site-header { padding: 1.3rem max(1.5rem, calc((100vw - 1200px)/2)); border-bottom: 3px solid #1e5967; display: flex; justify-content: space-between; gap: 1rem; align-items: center; background: #f5f8f9; }
+a { color: #165c76; text-decoration: underline; text-underline-offset: .18em; }
+.brand { font-weight: 700; font-size: 1.3rem; color: #182936; text-decoration: none; }
+main { max-width: 1250px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; min-height: 75vh; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 650; line-height: 1.2; margin: .5rem 0 1rem; letter-spacing: -.025em; }
+h2 { font-size: 1.45rem; font-weight: 650; margin: 1.8rem 0 .7rem; }
+h3 { font-size: 1.15rem; font-weight: 650; margin: 1.2rem 0; }
+p { margin: .75rem 0; }
+.eyebrow { text-transform: uppercase; letter-spacing: .08em; color: #47616b; font-size: .875rem; font-weight: 650; overflow-wrap: anywhere; }
+.page-heading { max-width: 850px; margin-bottom: 2rem; }
+label { display: flex; flex-direction: column; gap: .3rem; font-size: .9rem; font-weight: 600; }
+input, select, textarea { background: white; border: 1px solid #8297a2; border-radius: .2rem; min-height: 2.75rem; padding: .6rem; font: inherit; font-weight: 400; min-width: 0; }
+select { appearance: none; padding-right: 2.5rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23182936' stroke-width='2'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .9rem center; }
+button { min-height: 2.75rem; padding: .5rem 1rem; font: inherit; border: 1px solid #708995; border-radius: .2rem; background: white; cursor: pointer; }
+button:hover { background: #eaf1f4; }
+button:disabled { opacity: .45; cursor: default; }
+.primary { background: #174f61; color: white; border-color: #174f61; font-weight: 600; }
+.primary:hover { background: #103b49; }
+:focus-visible { outline: 3px solid #bd6d13; outline-offset: 3px; }
+.search-line { display: flex; align-items: end; gap: 1rem; }
+.grow { flex: 1; }
+.search-form { border-block: 1px solid #cdd8de; padding: 1.4rem 0; margin-bottom: 1.7rem; }
+details { margin-top: 1rem; }
+summary { color: #165c76; cursor: pointer; min-height: 2rem; font-weight: 600; }
+.filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin-top: 1rem; }
+.muted { color: #4b606a; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; text-align: left; border-collapse: collapse; }
+th { background: #f2f6f7; font-size: .875rem; font-weight: 650; border-bottom: 2px solid #b1c3cb; padding: .8rem; }
+td { padding: 1rem .8rem; vertical-align: top; border-bottom: 1px solid #d9e1e5; min-width: 145px; }
+td:first-child { min-width: 260px; }
+small { display: block; font-size: .875rem; color: #4b606a; margin-top: .35rem; }
+.text-link { text-align: left; padding: 0; border: 0; color: #165c76; text-decoration: underline; min-height: auto; background: transparent; font-weight: 600; }
+.pagination { display: flex; align-items: center; justify-content: end; gap: 1rem; margin-top: 1.3rem; }
+.notice { padding: .8rem 1rem; background: #f2f6f7; border-left: 3px solid #5b7f8c; }
+.error { padding: 1rem; color: #8a281f; background: #fff1ee; border-left: 3px solid #b33e2e; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.4rem; padding-block: 1rem; border-block: 1px solid #d9e1e5; }
+dt { color: #4b606a; font-size: .875rem; } dd { margin: .4rem 0 0; font-weight: 600; }
+.description { white-space: pre-line; max-width: 85ch; }
+code { font-size: .875rem; overflow-wrap: anywhere; }
+.change-value { max-width: 350px; overflow-wrap: anywhere; font-size: .9rem; }
+ul { list-style: disc; padding-left: 1.5rem; } li { margin-bottom: .5rem; }
+footer { border-top: 1px solid #d9e1e5; padding: 1.5rem; color: #4b606a; font-size: .875rem; text-align: center; }
+.skip-link { position: absolute; top: -100px; left: 1rem; background: white; padding: 1rem; z-index: 10; }.skip-link:focus { top: 1rem; }
+@media (max-width: 650px) { .site-header { flex-direction: column; align-items: start; } .search-line { flex-wrap: wrap; } .grow { flex-basis: 100%; } main { padding-top: 1.5rem; } .pagination { justify-content: start; } }

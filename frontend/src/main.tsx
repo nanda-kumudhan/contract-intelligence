@@ -1,0 +1,24 @@
+import React, { useState, useEffect } from 'react'
+import { createRoot } from 'react-dom/client'
+import Search from './Search'
+import Details from './Details'
+import './style.css'
+
+function App() {
+  const [documentId, setDocumentId] = useState(new URLSearchParams(location.search).get('document'))
+  useEffect(() => {
+    const pop = () => setDocumentId(new URLSearchParams(location.search).get('document'))
+    addEventListener('popstate', pop)
+    return () => removeEventListener('popstate', pop)
+  }, [])
+  function open(id: string | null) {
+    history.pushState(null, '', id ? '?document=' + id : location.pathname)
+    setDocumentId(id); window.scrollTo(0, 0)
+  }
+  return <><a className="skip-link" href="#main">Skip to content</a>
+    <header className="site-header"><a className="brand" href="/">Contract Intelligence</a><span>UK procurement evidence</span></header>
+    <main id="main">{documentId ? <Details key={documentId} id={documentId} back={() => open(null)} /> : <Search open={open} />}</main>
+    <footer>Find a Tender data · Open Government Licence v3.0 · Incomplete collected coverage · Local research tool</footer>
+  </>
+}
+createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>)
