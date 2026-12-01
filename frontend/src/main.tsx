@@ -24,9 +24,9 @@ function App() {
     <header className="site-header"><a className="brand" href="/">Contract Intelligence</a><span>UK procurement evidence</span></header>
     <nav aria-label="Research views">{[['search', 'Procurement search'], ['suppliers', 'Suppliers'], ['expiry', 'Expiry research'], ['assistant', 'Research assistant']].map(([id, label]) =>
       <button key={id} aria-current={view === id && !documentId ? 'page' : undefined} onClick={() => { open(null); setView(id); setSupplier(undefined) }}>{label}</button>)}</nav>
-    <main id="main">{documentId ? <Details key={documentId} id={documentId} back={() => open(null)} /> :
+    <main id="main"><div hidden={Boolean(documentId) || view !== 'search'}><Search key={supplier} open={open} supplier={supplier} /></div>{documentId ? <Details key={documentId} id={documentId} back={() => open(null)} /> :
       view === 'suppliers' ? <Suppliers research={name => { setSupplier(name); setView('search') }} /> :
-      view === 'expiry' ? <Expiry open={open} /> : view === 'assistant' ? <Assistant open={open} /> : <Search key={supplier} open={open} supplier={supplier} />}</main>
+      view === 'expiry' ? <Expiry open={open} /> : view === 'assistant' ? <Assistant open={open} /> : null}</main>
     <footer>Find a Tender data · Open Government Licence v3.0 · Incomplete collected coverage · Local research tool</footer>
   </>
 }
