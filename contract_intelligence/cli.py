@@ -24,6 +24,9 @@ def parser() -> argparse.ArgumentParser:
     profile = commands.add_parser("profile", help="Profile a local collection directory or package, offline")
     profile.add_argument("path", type=Path)
     profile.add_argument("--json-report", type=Path, help="New JSON output file; existing files are never overwritten")
+    reconstruction = commands.add_parser("reconstruct", help="Reconstruct collected process history from PostgreSQL")
+    reconstruction.add_argument("ocid")
+    reconstruction.add_argument("--as-of", help="Publication cutoff including timezone")
     ingestion = commands.add_parser("ingest", help="Import a manifest-verified collection into PostgreSQL")
     ingestion.add_argument("path", type=Path)
     ingestion.add_argument("--json-report", type=Path, help="Optional new JSON report file")
@@ -42,6 +45,15 @@ def parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     arguments = parser()
     args = arguments.parse_args(argv)
+    if args.command == "reconstruct":
+        from .database import make_engine, exact_json
+        from .history import process_history
+        engine = make_engine()
+        try:
+            print(exact_json(process_history(engine, args.ocid, args.as_of)))
+        finally:
+            engine.dispose()
+        return 0
     if args.command == "ingest":
         try:
             from .database import make_engine
