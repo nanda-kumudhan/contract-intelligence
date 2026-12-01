@@ -1,0 +1,247 @@
+{
+  "provenance": "Agent-reviewed genuine titles and excerpts, not independently human-validated labels. Selected before benchmark results were inspected.",
+  "scope": "30 known-item queries on the bounded local sample; incomplete relevance judgements, not an unbiased benchmark.",
+  "cases": [
+    {
+      "query": "cloud fleet management maintenance",
+      "relevant_ids": [
+        "ca63249c7e246625c190e8f78469d3333cf2bfa3423815a1c5fa398b74915cfe"
+      ],
+      "reviewed_title": "008533 - Fleet Management System",
+      "rationale": "Known-item relevance reviewed against the stored title and description excerpt; other relevant items may be unlabelled."
+    },
+    {
+      "query": "university finance solution implementation",
+      "relevant_ids": [
+        "edb3f9d78784dfc50e5505763cadc8d7497e3c4b52c3bbf377fa271bee9752f9"
+      ],
+      "reviewed_title": "2526-10-DTS-BS-JM Provision and Implementation of a Finance Solution",
+      "rationale": "Known-item relevance reviewed against the stored title and description excerpt; other relevant items may be unlabelled."
+    },
+    {
+      "query": "offsite backup service",
+      "relevant_ids": [
+        "eec2a470fa90b85c769b790fa5f3e9aa4bbf65854a099b3ec3754759d2166fc4"
+      ],
+      "reviewed_title": "589-NYC-RS Offsite Back-up (NYES)",
+      "rationale": "Known-item relevance reviewed against the stored title and description excerpt; other relevant items may be unlabelled."
+    },
+    {
+      "query": "website intranet hosting maintenance",
+      "relevant_ids": [
+        "bb245d13fdb69524ea859c9db18fd71fb2f6a939d70c1115b5f07444e67926b0"
+      ],
+      "reviewed_title": "Annual Hosting Website and Intranet",
+      "rationale": "Known-item relevance reviewed against the stored title and description excerpt; other relevant items may be unlabelled."
+    },
+    {
+      "query": "attendance attainment ePEP service",
+      "relevant_ids": [
+        "ec9a99de485deb1b0869611f7d09b658751a71eb9206ada2a37e77bcb396d87c"
+      ],
+      "reviewed_title": "Attendance, Attainment and ePEP Service",
+      "rationale": "Known-item relevance reviewed against the stored title and description excerpt; other relevant items may be unlabelled."
+    },
+    {
+      "query": "learning robots service package",
+      "relevant_ids": [
+        "6e035432e09a944764e435cead32ebfec2d8f129ed73030be21974cc16536e8f"
+      ],
+      "reviewed_title": "AV1 learning robots & service package",
+      "rationale": "Known-item relevance reviewed against the stored title and description excerpt; other relevant items may be unlabelled."
+    },
+    {
+      "query": "Intune third party patch management",
+      "relevant_ids": [
+        "eb40bd33a0bf66bb67a76b2511cab6815f641c0702c62946b2c1192717d1e6bf"
+      ],
+      "reviewed_title": "BT1920 Automate Third-Party Patch Management in Intune & Microsoft Configuration Manager \u2013 Patch My PC",
+      "rationale": "Known-item relevance reviewed against the stored title and description excerpt; other relevant items may be unlabelled."
+    },
+    {
+      "query": "facilities management software",
+      "relevant_ids": [
+        "24ddf22f375a88e4ee159a50ac3dabdc883059849c4db48515413e319ed6a55f"
+      ],
+      "reviewed_title": "CAFM SYSTEM",
+      "rationale": "Known-item relevance reviewed against the stored title and description excerpt; other relevant items may be unlabelled."
+    },
+    {
+      "query": "public access wifi overlay",
+      "relevant_ids": [
+        "6afe5f95777fa575b59a3937db533b564f4d3928828e6e17441f654aae443846"
+      ],
+      "reviewed_title": "Cambridgeshire on-street Public Access Wi-Fi overlay solution",
+      "rationale": "Known-item relevance reviewed against the stored title and description excerpt; other relevant items may be unlabelled."
+    },
+    {
+      "query": "Cisco support subscriptions",
+      "relevant_ids": [
+        "b6f15b1563b607f8262eeb98cc6aee17b8f6d175c9e87d43c7fde7d49819186d"
+      ],
+      "reviewed_title": "Cisco support and subscriptions",
+      "rationale": "Known-item relevance reviewed against the stored title and description excerpt; other relevant items may be unlabelled."
+    },
+    {
+      "query": "cloud customer feedback",
+      "relevant_ids": [
+        "2dd097612b371673a73a94f66da4b5b98908cac035c89ce6b332ed4a2913158d"
+      ],
+      "reviewed_title": "Cloud-based customer feedback solution",
+      "rationale": "Known-item relevance reviewed against the stored title and description excerpt; other relevant items may be unlabelled."
+    },
+    {
+      "query": "cloud payments",
+      "relevant_ids": [
+        "e49de35acae60ce5f5ac672f552708f1bfaa30c139c468bb21bea914f8d8e826"
+      ],
+      "reviewed_title": "Cloud Based Payments",
+      "rationale": "Known-item relevance reviewed against the stored title and description excerpt; other relevant items may be unlabelled."
+    },
+    {
+      "query": "Carecubed benchmarking",
+      "relevant_ids": [
+        "30f7077f80fd5f52f6fb9b383ef44dddce571ede46c38fa5aa9643db5a1f7c3b"
+      ],
+      "reviewed_title": "CPU 8373 Carecubed Benchmarking System",
+      "rationale": "Known-item relevance reviewed against the stored title and description excerpt; other relevant items may be unlabelled."
+    },
+    {
+      "query": "replacement social care system",
+      "relevant_ids": [
+        "7ee871e8893e78091e7ef12700024429efd3347520047f0105ac317b29b97934"
+      ],
+      "reviewed_title": "CWC26119MW - Replacement Social Care System",
+      "rationale": "Known-item relevance reviewed against the stored title and description excerpt; other relevant items may be unlabelled."
+    },
+    {
+      "query": "DAWN software maintenance",
+      "relevant_ids": [
+        "355ed878734bb6c3750474a16f0990f453768dab4a9119faebcd2a3fdbd2bee9"
+      ],
+      "reviewed_title": "DAWN AC Software - Maintenance",
+      "rationale": "Known-item relevance reviewed against the stored title and description excerpt; other relevant items may be unlabelled."
+    },
+    {
+      "query": "operational response artificial intelligence",
+      "relevant_ids": [
+        "cd4dac384aa7462f3463c662c2f1260a96878107b1e37604ec6d83a821b4bb22"
+      ],
+      "reviewed_title": "DCWW2116 Operational Response Artificial Intelligence (ORAI)",
+      "rationale": "Known-item relevance reviewed against the stored title and description excerpt; other relevant items may be unlabelled."
+    },
+    {
+      "query": "password manager",
+      "relevant_ids": [
+        "cd19979a14b0d359ada78cc4ca048507220226cc892a6c38373538f59df7b137"
+      ],
+      "reviewed_title": "DDaT26567- Password manager",
+      "rationale": "Known-item relevance reviewed against the stored title and description excerpt; other relevant items may be unlabelled."
+    },
+    {
+      "query": "digital capability framework",
+      "relevant_ids": [
+        "202353de77220d74fb51cc1195c229d892153d51f016f77770c6f046c602e7df"
+      ],
+      "reviewed_title": "Digital Capability Framework",
+      "rationale": "Known-item relevance reviewed against the stored title and description excerpt; other relevant items may be unlabelled."
+    },
+    {
+      "query": "CICA digital modernisation",
+      "relevant_ids": [
+        "8ff31e93ac3b77c21108b70b35490a1c9448119185245eae8a6f8ae343e4f592"
+      ],
+      "reviewed_title": "Digital Modernisation for CICA.",
+      "rationale": "Known-item relevance reviewed against the stored title and description excerpt; other relevant items may be unlabelled."
+    },
+    {
+      "query": "digital parenting application",
+      "relevant_ids": [
+        "8ed52638fa4938a8f4f1b0c51874c73e75c9dee74781b78ca2b70e6d9304a3e5"
+      ],
+      "reviewed_title": "Digital Parenting Support Application",
+      "rationale": "Known-item relevance reviewed against the stored title and description excerpt; other relevant items may be unlabelled."
+    },
+    {
+      "query": "digital telecare installation migration",
+      "relevant_ids": [
+        "1beb2a5568c7958a5e7da67bfafafa701d60464d79b9413ca051dd816da506e3",
+        "eebe355d847a1b50db6907121a685a483c62406035d0755014ba6d851ddf768a"
+      ],
+      "reviewed_title": "Digital Telecare Installation and Migration",
+      "rationale": "Known-item relevance reviewed against the stored title and description excerpt; other relevant items may be unlabelled."
+    },
+    {
+      "query": "digital transformation specialist",
+      "relevant_ids": [
+        "71a1b6cb7b7df3ec5bfbc265391dbffcd98967cc0b8191f562122423c48830ed"
+      ],
+      "reviewed_title": "Digital Transformation Specialist (DTS)",
+      "rationale": "Known-item relevance reviewed against the stored title and description excerpt; other relevant items may be unlabelled."
+    },
+    {
+      "query": "E-shot cloud software",
+      "relevant_ids": [
+        "1f051bbe7e7150049ceb2fc23b984a25d61d147f28774d1b70fa237c188e6c79"
+      ],
+      "reviewed_title": "E-shot",
+      "rationale": "Known-item relevance reviewed against the stored title and description excerpt; other relevant items may be unlabelled."
+    },
+    {
+      "query": "estates data collection IT",
+      "relevant_ids": [
+        "93d9fb4a8ea401321c8d797cd1ee29752e2d25bc0c7b5b8f91c94cb9cce9e3d4"
+      ],
+      "reviewed_title": "Estates Data Collection: IT",
+      "rationale": "Known-item relevance reviewed against the stored title and description excerpt; other relevant items may be unlabelled."
+    },
+    {
+      "query": "evidential scanning services",
+      "relevant_ids": [
+        "00635098d0661566ddf1d2ae1bcee9eaa34ec52c0623ea13c95d0a204ee1b486"
+      ],
+      "reviewed_title": "Evidential Scanning Services",
+      "rationale": "Known-item relevance reviewed against the stored title and description excerpt; other relevant items may be unlabelled."
+    },
+    {
+      "query": "Google AI education licences",
+      "relevant_ids": [
+        "cdfa9136b789898d22f7780a1f2c528c501a09ce37a85f1573ad31b9cab2ddd1"
+      ],
+      "reviewed_title": "Google AI Pro for Education",
+      "rationale": "Known-item relevance reviewed against the stored title and description excerpt; other relevant items may be unlabelled."
+    },
+    {
+      "query": "health safety management software platform",
+      "relevant_ids": [
+        "0f045b1b4cf33d58a77703ba47da06b61ddfe86d9051ed632903c16ee60d6cb4"
+      ],
+      "reviewed_title": "Health and Safety Management Software Platform",
+      "rationale": "Known-item relevance reviewed against the stored title and description excerpt; other relevant items may be unlabelled."
+    },
+    {
+      "query": "IBM enterprise software services",
+      "relevant_ids": [
+        "3d1305518571bb3bfa055a68356bdff64167644a4eeb3a6ccc4ea16326a14941"
+      ],
+      "reviewed_title": "IBM Enterprise Software and Services Offering (ESSO)",
+      "rationale": "Known-item relevance reviewed against the stored title and description excerpt; other relevant items may be unlabelled."
+    },
+    {
+      "query": "interactive content tool",
+      "relevant_ids": [
+        "dfd500cffd77642ab767e8b378a9115dd1acf2beb645794a32aae742fe4063d2"
+      ],
+      "reviewed_title": "Interactive Content Tool",
+      "rationale": "Known-item relevance reviewed against the stored title and description excerpt; other relevant items may be unlabelled."
+    },
+    {
+      "query": "managed IT infrastructure provider",
+      "relevant_ids": [
+        "664255e0cd7b1550943987279d9dc04cbcc73c38699657b87eba6fbec194730e"
+      ],
+      "reviewed_title": "Managed Service Provider for IT Infrastructure",
+      "rationale": "Known-item relevance reviewed against the stored title and description excerpt; other relevant items may be unlabelled."
+    }
+  ]
+}

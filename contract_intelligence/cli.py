@@ -24,6 +24,10 @@ def parser() -> argparse.ArgumentParser:
     profile = commands.add_parser("profile", help="Profile a local collection directory or package, offline")
     profile.add_argument("path", type=Path)
     profile.add_argument("--json-report", type=Path, help="New JSON output file; existing files are never overwritten")
+    evaluation = commands.add_parser("evaluate", help="Evaluate matching rules and the labelled local retrieval sample")
+    evaluation.add_argument("--json-report", type=Path, required=True)
+    evaluation.add_argument("--collection", type=Path, help="Benchmark first and repeated ingestion in a disposable isolated PostgreSQL schema")
+    evaluation.add_argument("--skip-retrieval", action="store_true", help="Run only the synthetic matching evaluation")
     embedding = commands.add_parser("embed", help="Generate bounded CPU embeddings (downloads pinned model if needed)")
     embedding.add_argument("--max-documents", type=int, default=1000)
     commands.add_parser("index", help="Build reconstructed PostgreSQL search documents")
@@ -49,6 +53,23 @@ def parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     arguments = parser()
     args = arguments.parse_args(argv)
+    if args.command == "evaluate":
+        from .database import make_engine
+        from .evaluation import evaluate
+        if args.json_report.exists():
+            raise FileExistsError("Choose a new report path")
+        engine = make_engine()
+        try:
+            result = evaluate(engine, retrieval=not args.skip_retrieval)
+            from .evaluation import benchmark_ingestion, historical_checks
+            result['historical_correctness'] = historical_checks(engine)
+            if args.collection:
+                result['ingestion'] = benchmark_ingestion(engine, args.collection)
+            write_report(result, args.json_report)
+            print(f"Evaluation report: {args.json_report}")
+        finally:
+            engine.dispose()
+        return 0
     if args.command == "embed":
         from .database import make_engine
         from .retrieval import embed_documents

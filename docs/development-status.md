@@ -11,7 +11,8 @@ Verified on native Fedora 45, Python 3.15.2, rootless Podman, PostgreSQL 18.7.
 - Milestone 9: FastAPI routes, Pydantic validation, exact decimal strings, source links and deterministic aggregation implemented. 143 tests passed with real PostgreSQL. Running loopback API verified using real HTTP requests against genuine data.
 - Milestone 10: React/Vite/Tailwind search and evidence/history views implemented. TypeScript, ESLint and production build passed; two Chromium end-to-end tests passed against the real local API and genuine dataset. Node 24.23.0 is isolated under ignored `.tools/`; browser binaries under ignored `.cache/`.
 - Supplier, expiry and assistant views completed. Six Chromium end-to-end tests passed against genuine local data, including mobile layout. Production build and lint passed; actual screenshot inspected.
-- Next: reproducible evaluations and local release.
+- Milestone 11: reproducible matching/retrieval/ingestion/history evaluation implemented. 145 tests passed. Genuine 500-release first/repeat import verified in a fresh PostgreSQL schema, unchanged counts. Thirty agent-reviewed known-item queries and 100 constructed synthetic supplier cases evaluated; limitations and actual metrics recorded in `docs/evaluation.md` and `evaluation/local-results.json`. No real-company accuracy or live generation-quality claims.
+- Next: Compose-based local release, CI and final verification.
 - Environment: isolated Node.js 24.23.0 and CPU-only PyTorch 2.15.0 are working; system Python is unchanged. No LLM configured; retrieval-only mode verified.
 
 Reproduce checks:
