@@ -1,0 +1,14 @@
+[project]
+name = "contract-intelligence"
+version = "0.1.0"
+description = "Bounded collection of Find a Tender procurement data"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = []
+
+[project.optional-dependencies]
+database = ["SQLAlchemy==2.1.9", "psycopg[binary]==3.3.9", "alembic==1.20.1"]
+
+[project.scripts]
+contract-intelligence = "contract_intelligence.cli:main"

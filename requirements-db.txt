@@ -1,0 +1,8 @@
+# Exact versions verified on Fedora / Python 3.15.2. No system installation.
+SQLAlchemy==2.1.9
+psycopg==3.3.9
+psycopg-binary==3.3.9
+alembic==1.20.1
+typing_extensions==4.16.0
+Mako==1.4.3
+MarkupSafe==3.0.4
