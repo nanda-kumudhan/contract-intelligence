@@ -1,4 +1,4 @@
-"""Find a Tender collection, with no external runtime dependencies."""
+"""Find a Tender collection and profiling; optional database and web modules."""
 
 from .client import CollectorError, FindATenderClient
 from .collector import collect

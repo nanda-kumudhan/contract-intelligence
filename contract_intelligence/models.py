@@ -5,7 +5,7 @@ from decimal import Decimal
 from typing import Any
 
 from sqlalchemy import (BigInteger, Boolean, CheckConstraint, Computed, DateTime, ForeignKey,
-                        ForeignKeyConstraint, Identity, Index, Integer, Numeric,
+                        ForeignKeyConstraint, Identity, Index, Numeric,
                         String, Text, UniqueConstraint, text)
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB, TSVECTOR
 from pgvector.sqlalchemy import Vector

@@ -31,7 +31,7 @@ class Provider(Protocol):
 
 
 class LocalModelProvider:
-    """Explicitly configured local OpenAI-compatible endpoint; no paid calls."""
+    """Call an explicitly configured loopback OpenAI-compatible endpoint."""
     def __init__(self, url: str, model: str):
         parsed = urlsplit(url)
         if parsed.hostname not in ('127.0.0.1', 'localhost', '::1') or parsed.scheme not in ('http', 'https') or parsed.username or parsed.password:

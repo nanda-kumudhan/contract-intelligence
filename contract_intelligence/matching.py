@@ -46,7 +46,7 @@ def match_pair(left: dict, right: dict) -> dict:
         else:
             method, reason = 'conflicting_identifiers', 'Different company numbers override name similarity.'
     elif any(names) and all(names) and same_postcode:
-        # One known and one missing number can be a candidate, never an automatic legal verification.
+        # A missing number permits review, not automatic verification.
         if names[0] == names[1]:
             decision, method, reason = 'candidate', 'normalised_name_and_postcode', 'Review corroborated name and postcode.'
         elif score >= 94:

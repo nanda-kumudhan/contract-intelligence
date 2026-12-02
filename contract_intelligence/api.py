@@ -17,7 +17,7 @@ from sqlalchemy import select, func
 from sqlalchemy.exc import SQLAlchemyError
 from .database import make_engine
 from .history import process_history
-from .models import SearchDocument as D, SupplierEntity, SupplierAlias, Release, Party
+from .models import SearchDocument as D, SupplierEntity, SupplierAlias, Release
 from .retrieval import retrieve
 from .search import conditions
 from .answers import answer_question, configured_provider, evidence_for

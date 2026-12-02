@@ -1,6 +1,5 @@
 """Versioned procurement documents and currency-aware PostgreSQL search."""
 
-from datetime import datetime
 from decimal import Decimal
 import hashlib
 import json
@@ -62,7 +61,7 @@ def documents(releases):
             body = '\n'.join(filter(None, [title, _text(item.get('description')), _text(tender.get('description')),
                                            buyer_name, ' '.join(suppliers), ' '.join(sorted(categories))]))
             doc_id = hashlib.sha256(exact_json([state['ocid'], kind, local_id, timestamp(date).isoformat()]).encode()).hexdigest()
-            # Include evidence and content in the fingerprint; re-embedding checks this exact version.
+            # Evidence changes must invalidate cached embeddings.
             payload = {'record': item, 'buyer': buyer, 'supplier_names': suppliers,
                        'warnings': history['warnings'], 'value_kind': kind,
                        'value_note': 'Contract amount' if kind == 'contract' else 'Award amount' if kind == 'award' else 'Estimated tender amount'}

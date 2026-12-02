@@ -1,28 +1,12 @@
-# CI-001 — Procurement data feasibility investigation
+# Source data investigation
 
-Investigated: 28–29 November 2026. Status: investigation complete; client implementation proposed only.
+Observed on 28–29 November 2026. These source observations informed the collector; later implementation is documented in [collection.md](collection.md).
 
 ## Conclusion
 
 **Collecting genuine Find a Tender JSON is feasible with the existing Python environment.** The inspected data supports exact supplier identifiers in some cases, contract periods and real amendment history. It does not support treating every notice as a complete contract, assuming every supplier has a company number, or promising comprehensive expiry predictions.
 
 Evidence labels used below: **observed** means inspected locally or returned by a live request; **documented** means stated by the linked official documentation; **proposed** means a design recommendation, not implemented behaviour. These small, deliberately selected checks do not establish population-wide data quality or completeness.
-
-## Repository and environment
-
-**Observed:** no commits on `main`; the existing `AGENTS.md`, MIT `LICENSE`, empty `README.md`, empty `.gitignore` and `data/raw/sample.json` were untracked when this ticket began. There is no application, dependency manifest, test suite or CI configuration.
-
-| Available tool | Observed version / state |
-| --- | --- |
-| Operating system | Native Fedora 45 Workstation, x86-64; agent commands initially use a sandbox |
-| Python | 3.15.2, `/usr/bin/python3`; no active virtual environment |
-| Git / curl / jq | 2.56.1 / 8.21.0 / 1.8.2 |
-| Podman / Toolbx | Installed packages 6.2.0 / 0.3; earlier host checks confirmed Podman and listed no Toolbx containers |
-| Python standard library | `venv`, `ensurepip`, `sqlite3`, HTTP and JSON modules available |
-| Existing Python packages | `requests` 2.34.2, `httpx` 0.28.1; not project dependencies |
-| Absent from inspected environment | `pip`, `uv`, Pytest, Ruff, Pydantic; no project `.venv` |
-
-No installation is necessary for the proposed first client. Use the existing host Python and a local `.venv` when implementation begins; creation has not been tested. The standard library is sufficient. Toolbx and container infrastructure are unnecessary for this milestone. Sandbox DNS fails for the API; authorised requests outside the sandbox succeeded. Browser-based access to the Find a Tender documentation returned 403, but direct HTTPS retrieval succeeded. Neither is evidence that the public API requires credentials.
 
 ## API contract and limitations
 
@@ -63,7 +47,7 @@ All relative URLs in this table use `https://www.find-tender.service.gov.uk/api/
 | `ocdsReleasePackages?limit=1&stages=award` | 29 Nov 18:15:41 | Release `112818-2026`, dated 27 Nov, with `award` and `contract` tags; next link |
 | Repeat `ocdsReleasePackages?limit=1&W&stages=award` | 29 Nov 18:19:41 | Still empty; identical payload hash to the first filtered request |
 
-**Finding:** the award-stage filter did not behave like a simple membership check against `release.tag` in these observations. Its underlying classification remains unknown; this is not proof of an API defect. **Proposed:** omit stage filtering from initial collection and inspect classifications locally until reconciled.
+**Finding:** the award-stage filter did not behave like a simple membership check against `release.tag` in these observations. Its underlying classification remains unknown; this is not proof of an API defect. The collector omits stage filtering because these observations remain unreconciled.
 
 ## Saved sample: actual findings
 
@@ -118,21 +102,7 @@ The [release reference](https://standard.open-contracting.org/latest/en/schema/r
 
 **Observed date evidence:** contract `1` reports signing on 13 March 2026, publication on 17 March, a start on 1 April, and an end of `2027-03-31T23:59:59+01:00`; its correction was published in November. Another award reports an end in December 2029 and a maximum extent in December 2030, without a contract object. Preserve these distinctions and timezone offsets; none establishes a future re-tender date.
 
-## Proposed initial utility — implementation plan
-
-**Not implemented.** Start with one script, `scripts/fts_data.py`, containing `fetch` and `inspect` subcommands and a few ordinary functions; no framework, database or class hierarchy. Use `argparse`, `urllib`, `json`, `decimal`, `hashlib`, `datetime`, `pathlib` and `unittest`. Add no external dependency initially.
-
-1. **Offline inspection first:** read a local package without modifying it; report field presence, identities, relationships, stage/notice types and anomalies. Keep absence distinct from explicit null and report unknown fields. Reject malformed JSON or missing core structure clearly. Do not claim full OCDS validation.
-2. **Bounded retrieval:** accept explicit `updatedFrom`/`updatedTo`, page size and maximum pages; start with five releases per page and two pages. Validate inputs, use a 30-second network timeout, an explicit response-size ceiling and sequential requests. Omit stages by default. Follow returned next links only on the expected HTTPS API origin/path; reject off-origin redirects and repeated cursors. An operator cap or failure means an incomplete run, not successful exhaustion.
-3. **Preserve provenance:** save response bytes without reserialising them, in a new run directory under ignored `data/raw/`. Record exact request/final URL, retrieval time in UTC, status, relevant headers, byte count, SHA-256 and completion state in a sidecar manifest. Write atomically, never silently overwrite a different payload, and record failed attempts without presenting them as valid pages.
-4. **Error and repeat handling:** honour `Retry-After` for 429/503; cap attempts and total run time. If the required wait exceeds the budget, stop incomplete and record when retry is allowed. Use bounded backoff for transient connection failures; do not retry ordinary 400/404 errors blindly. Deduplicate logical releases by `(ocid, id)` for inspection while retaining provenance and flagging differing content; account for endpoint-specific metadata. Persistent incremental checkpoints are a later extension, after update-window semantics are understood.
-5. **History inspection:** after the basic collector works, allow targeted OCID release/record requests. Preserve the publisher's compiled/versioned views and compare them against releases. Do not implement a custom merger yet: OCDS has [schema-aware merging rules](https://standard.open-contracting.org/latest/en/schema/merging/), including meaningful nulls and array identities.
-
-Proposed affected files: `scripts/fts_data.py`, `tests/test_fts_data.py`, short README usage instructions and necessary ignore entries. No files at these proposed code paths have been created. Test with standard-library `unittest`: explicit synthetic transport responses for pagination, empty pages, malformed JSON, timeout, repeated links, off-origin URLs, rate limiting, incomplete runs, duplicate identities, differing representations, exact decimal values and timezone-aware dates. Synthetic test inputs must be labelled and never presented as observed API data. Ordinary tests must not call the live service. Manually inspect the existing local sample and perform a tiny authorised live smoke check separately.
-
-Acceptance for that future change: the saved five-release sample is inspected reproducibly; bounded downloads preserve bytes and metadata; reruns do not inflate logical counts; failures cannot masquerade as complete collection; and tests pass without network access. Explain this design and its tests to the developer before substantial code changes.
-
-## Risks, unanswered questions and learning
+## Limits of the investigation
 
 - **Coverage:** two five-release pages, targeted one-release probes and one process history cannot establish UK-wide completeness, historical retention, pre-/post-format coverage or supplier-identifier availability rates. Broader stratified sampling is a later task.
 - **Filtering:** reconcile the observed stage discrepancy; confirm timestamp timezone, update semantics, boundary overlap and late/backfilled notices before incremental collection is trusted.
@@ -141,9 +111,3 @@ Acceptance for that future change: the saved five-release sample is inspected re
 - **Expiry:** a published period is evidence of a stated end date, not proof of actual completion, renewal or an upcoming tender. Missing end dates stay unknown; duration-only periods need explicit assumptions before deriving dates.
 - **Licensing and handling:** the sample declares Open Government Licence v3.0. Preserve attribution and source links; the repository's MIT licence does not replace source-data terms. Public notices can include personal contact information; no contact details are reproduced here. Raw datasets and credentials must remain outside commits.
 - **Reproducibility:** the existing sample has no retrieval manifest. Its URI cutoff and package publication date do not establish the exact download time. Temporary probe captures are not durable fixtures; the report records observations, not a replayable archive.
-
-Learning exercise: trace the corrected contract through its OCID, release IDs, `awardID`, supplier party and two gross values. Explain why the two releases describe one evolving contract, why the supplier cannot yet be matched confidently to a registered company, and why its end date is not a prediction of the next tender.
-
-## Verification and scope
-
-Read `AGENTS.md` in full; inspected Git state, tools, sample structure, counts and references; reviewed official documentation; parsed all seven live JSON responses; compared process and record histories. Original sample bytes remain unchanged. `.gitignore` now excludes `/data/raw/` to prevent accidental dataset staging. No application/client implementation, dependency installation, infrastructure, schema-validation claim, commit or push is part of this ticket.

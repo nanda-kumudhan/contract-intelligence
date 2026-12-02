@@ -17,7 +17,7 @@ from .client import Attempt, CollectorError, FindATenderClient, positive_number,
 
 
 def atomic_write(path: Path, data: bytes) -> None:
-    """A manifest must never be replaced with a partly written JSON document."""
+    """Replace atomically so readers cannot see a partial manifest."""
     temporary: str | None = None
     try:
         with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as file:
@@ -115,7 +115,7 @@ def _next_url(package: dict, initial_url: str, seen_cursors: set[str]) -> str | 
 def collect(client: FindATenderClient, url: str, *, output: Path = Path("data/raw"),
             max_pages: int = 2, max_seconds: float = 120, records: bool = False,
             expected_ocid: str | None = None) -> tuple[Path, dict]:
-    """Save a new run; failures also leave an explicit, inspectable manifest."""
+    """Save a new collection, retaining its manifest on failure."""
     validate_url(url)
     if isinstance(max_pages, bool) or not isinstance(max_pages, int) or max_pages < 1:
         raise ValueError("max_pages must be a positive integer")

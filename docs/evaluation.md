@@ -32,6 +32,4 @@ No LLM was configured. Generation quality and citation entailment remain unevalu
 
 ## Data-quality context
 
-The unchanged 500-release sample profiles to 472 OCIDs and 21 multi-release processes, with no duplicate identities. Supplier identifiers are missing/unusable in 36/609 supplier observations; net/gross contract values with currency in 7/247 contract observations; end dates in 60/247. These denominators are historical observations, not latest companies/contracts. The extra earlier correction release explains why the application contains 501 releases. The profiler definitions remain in the README and its JSON output.
-
-Review exercise: add a new held-out query set before running comparisons. Explain why unlabelled relevant documents and title-derived queries limit the current recall figures.
+The unchanged 500-release sample profiles to 472 OCIDs and 21 multi-release processes, with no duplicate identities. Supplier identifiers are missing/unusable in 36/609 supplier observations; net/gross contract values with currency in 7/247 contract observations; end dates in 60/247. These denominators are historical observations, not latest companies/contracts. The extra earlier correction release explains why the application contains 501 releases. See [profiler definitions](collection.md#offline-profile-definitions) and the JSON output.
