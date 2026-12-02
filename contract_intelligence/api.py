@@ -1,5 +1,3 @@
-"""Local research API. Routes delegate to shared history, search and evidence code."""
-
 from contextlib import asynccontextmanager
 from datetime import datetime
 from decimal import Decimal

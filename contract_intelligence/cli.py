@@ -1,5 +1,3 @@
-"""Commands for collection, ingestion, retrieval and evaluation."""
-
 import argparse
 import json
 from pathlib import Path

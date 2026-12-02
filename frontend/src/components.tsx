@@ -15,19 +15,19 @@ export function Sources({ sources }: { sources: Source[] }) {
 }
 export function Results({ result, open, offset, page }: { result: SearchResult; open: (id: string) => void; offset: number; page: (offset: number) => void }) {
   return <section aria-label="Search results">
-    <p role="status">{result.total} {result.total_is_bounded ? 'ranked candidates' : 'results'} · {result.coverage}</p>
+    <p role="status" className="results-meta">{result.total} {result.total_is_bounded ? 'ranked candidates' : 'results'} · {result.coverage}</p>
     {result.results.length === 0 ? <p>No records match these filters. Try broader terms or a different search method.</p> :
-      <div className="table-scroll"><table><caption className="sr-only">Collected procurement records</caption>
+      <div className="table-scroll" tabIndex={0} role="region" aria-label="Procurement results table"><table><caption className="sr-only">Collected procurement records</caption>
         <thead><tr><th>Procurement</th><th>Buyer / supplier</th><th>Published value</th><th>Recorded end date</th></tr></thead>
         <tbody>{result.results.map(record => <tr key={record.id}>
-          <td><button className="text-link" onClick={() => open(record.id)}>{record.title}</button><small>{record.kind} · published {date(record.valid_from)}</small></td>
+          <td><button type="button" className="text-link" onClick={() => open(record.id)}>{record.title}</button><small>{record.kind} · published {date(record.valid_from)}</small></td>
           <td>{record.buyer_name ?? 'Buyer not published'}<small>{record.supplier_names.join('; ') || 'Supplier not published'}</small></td>
-          <td>{money(record.amount, record.currency)}<small>{record.kind === 'tender' ? 'Estimated tender value' : `${record.kind} net amount`}</small></td>
-          <td>{date(record.end_date)}</td>
+          <td className="amount">{money(record.amount, record.currency)}<small>{record.kind === 'tender' ? 'Estimated tender value' : `${record.kind} net amount`}</small></td>
+          <td className="date-cell">{date(record.end_date)}</td>
         </tr>)}</tbody>
       </table></div>}
-    <div className="pagination"><button disabled={offset === 0} onClick={() => page(Math.max(0, offset - 20))}>Previous</button>
+    <div className="pagination"><button type="button" disabled={offset === 0} onClick={() => page(Math.max(0, offset - 20))}>Previous</button>
       <span>Showing {result.total ? offset + 1 : 0}–{offset + result.results.length}</span>
-      <button disabled={offset + 20 >= result.total || offset >= 880} onClick={() => page(offset + 20)}>Next</button></div>
+      <button type="button" disabled={offset + 20 >= result.total || offset >= 880} onClick={() => page(offset + 20)}>Next</button></div>
   </section>
 }

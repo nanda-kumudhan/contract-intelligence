@@ -22,7 +22,7 @@ export default function Details({ id, back }: { id: string; back: () => void }) 
   }, [document, asOf])
   const changes = history?.changes.filter(c => !['/id', '/date', '/tag', '/ocid'].includes(c.path))
   return <>
-    <button onClick={back}>Back to research</button>
+    <button className="back-button" onClick={back}>Back to research</button>
     {error && <p role="alert" className="error">{error}</p>}
     {!document && !error && <p role="status">Loading evidence…</p>}
     {document && <>
@@ -31,10 +31,10 @@ export default function Details({ id, back }: { id: string; back: () => void }) 
         <div><dt>{document.kind === 'tender' ? 'Estimated tender value' : `${document.kind} net amount`}</dt><dd>{money(document.amount, document.currency)}</dd></div>
         <div><dt>Recorded start / end</dt><dd>{date(document.start_date)} / {date(document.end_date)}</dd></div></dl>
       <p className="notice">Published end dates are research leads, not confirmed future tender opportunities. Missing values are not inferred.</p>
-      <section><h2>Procurement description</h2><p className="description">{document.body}</p></section>
-      <section><h2>Government sources</h2><Sources sources={document.sources ?? []} /></section>
-      <section><h2>Publication history</h2><label>View history as published by (UTC)<input type="date" value={asOf} onChange={e => setAsOf(e.target.value)} /></label>
-        <p>The summary above describes the selected document version. The timeline and change evidence below use this cutoff.</p>
+      <div className="document-layout"><section className="description-panel"><h2>Procurement description</h2><p className="description">{document.body}</p></section>
+      <section className="source-panel"><h2>Government sources</h2><Sources sources={document.sources ?? []} /></section>
+      </div><section className="history-panel"><h2>Publication history</h2><label>View history as published by (UTC)<input type="date" value={asOf} onChange={e => setAsOf(e.target.value)} /></label>
+        <p className="muted">The selected document is shown above; the cutoff applies to the history below.</p>
         {history && <><ul className="timeline">{history.release_ids.map(release => <li key={release}><ExternalLink href={'https://www.find-tender.service.gov.uk/Notice/' + release}>{release}</ExternalLink></li>)}</ul>
           <details><summary>Coverage and reconstruction limits</summary><ul>{history.warnings.map(warning => <li key={warning}>{warning}</li>)}</ul></details>
           <h3>Published changes</h3><p>Initial observations have an empty previous value. Publication time does not establish when a change took legal effect.</p>

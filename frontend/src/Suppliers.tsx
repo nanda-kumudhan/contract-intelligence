@@ -32,7 +32,7 @@ export default function Suppliers({ research }: { research: (name: string) => vo
   return <>
     <header className="page-heading"><p className="eyebrow">Supplier research</p><h1>Supplier identities and evidence</h1><p>Inspect source-declared company numbers and original names. Similar names are not silently merged.</p></header>
     <p className="notice">These associations are unverified unless explicitly marked otherwise. Suppliers without an unambiguous company number remain separate source records and can be found through procurement search.</p>
-    <form className="search-line" onSubmit={submit}><label className="grow">Supplier name or company number<input name="supplier" /></label><button className="primary">Find suppliers</button></form>
+    <form className="search-line" onSubmit={submit}><label className="grow">Supplier name or company number<input name="supplier" /></label><button className="primary" disabled={loading}>Find suppliers</button></form>
     {loading && <p role="status">Loading suppliers…</p>}{error && <p role="alert" className="error">{error}</p>}
     {!loading && profile ? <section><button onClick={() => setProfile(null)}>Back to supplier list</button>
       <h2>Company number {profile.company_number}</h2><p>{profile.verified ? 'Externally verified' : 'Source-declared; not externally verified'}</p><p>{profile.note}</p>
